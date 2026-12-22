@@ -1,21 +1,28 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site, projects } from '../data/content';
+import Base from "../layouts/Base.astro";
+import { site, projects } from "../data/content";
 ---
+
 <Base>
   <h2 class="hero">
-    {site.headline.map((l, i) => <span class="line"><span style={`--i:${i}`}>{l}</span></span>)}
+    {site.headline.map((line, index) => (
+      <span class="line">
+        <span style={`--i:${index}`}>{line}</span>
+      </span>
+    ))}
   </h2>
+
   <p class="lede">{site.intro}</p>
 
   <section class="sec work" id="work">
     <h2>Work</h2>
+
     <ul>
-      {projects.map((p) => (
+      {projects.map((project) => (
         <li>
-          <a href={`/work/${p.slug}/`}>
-            <h3>{p.title}</h3>
-            <p>{p.type}<br />{p.year}</p>
+          <a href={`/work/${project.slug}/`}>
+            <h3>{project.title}</h3>
+            <p>{project.type}<br />{project.year}</p>
           </a>
         </li>
       ))}
@@ -24,9 +31,12 @@ import { site, projects } from '../data/content';
 
   <section class="sec" id="about">
     <h2>Despre</h2>
+
     <div class="about">
       <p>{site.about}</p>
-      <ul>{site.services.map((s) => <li>{s}</li>)}</ul>
+      <ul>
+        {site.services.map((service) => <li>{service}</li>)}
+      </ul>
     </div>
   </section>
 

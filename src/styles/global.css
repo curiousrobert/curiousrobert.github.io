@@ -1,18 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap");
 
-/* ==========================================================
-   Tokens
-   Neutral and quiet so the thumbnails and reels carry the colour.
-   ========================================================== */
 :root {
   color-scheme: light;
 
   --paper: #eceef0;
   --ink: #15181c;
-  --mute: #5a6068;          /* 5.5:1 on paper */
+  --mute: #5a6068;
   --line: #cfd3d8;
-  --accent: #2038f0;        /* links, hover, focus: 6:1 on paper */
-  --thumb: #d8dce1;         /* placeholder behind loading media */
+  --accent: #2038f0;
+  --thumb: #d8dce1;
 
   --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -23,9 +19,7 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
-/* ==========================================================
-   Base
-   ========================================================== */
+/* Base */
 *,
 *::before,
 *::after {
@@ -49,11 +43,49 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--pad);
+}
+
+/* Moving blue spotlight behind the page content */
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -25%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 38% at 32% 30%,
+      rgb(32 56 240 / 22%) 0%,
+      rgb(32 56 240 / 10%) 40%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38% 34% at 76% 68%,
+      rgb(32 56 240 / 14%) 0%,
+      transparent 72%
+    );
+  filter: blur(70px);
+  opacity: .8;
+  transform: translate3d(-3%, -2%, 0) scale(1.03);
+  animation: spotlight-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes spotlight-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1.03);
+  }
+
+  to {
+    transform: translate3d(4%, 2%, 0) scale(1.1);
+  }
 }
 
 img,
@@ -120,20 +152,15 @@ p {
   color: var(--paper);
 }
 
-/* ==========================================================
-   Header
-   ========================================================== */
+/* Header: stays in normal page flow and scrolls away */
 .bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-inline: calc(var(--pad) * -1);
   padding: 1rem var(--pad);
-  background: var(--paper);
+  background: transparent;
   font-size: .95rem;
   font-weight: 600;
 }
@@ -170,9 +197,7 @@ p {
   border-bottom-color: var(--ink);
 }
 
-/* ==========================================================
-   Hero: a short statement, then straight to the work
-   ========================================================== */
+/* Hero */
 .hero {
   max-width: 18ch;
   margin: clamp(2.5rem, 6vw, 5rem) 0 1rem;
@@ -182,7 +207,6 @@ p {
   line-height: 1;
 }
 
-/* the page's single motion moment: each line slides up out of a mask */
 .line {
   display: block;
   overflow: hidden;
@@ -213,9 +237,7 @@ p {
   margin: 0 0 clamp(2.5rem, 6vw, 4.5rem);
 }
 
-/* ==========================================================
-   Sections
-   ========================================================== */
+/* Sections */
 .sec {
   margin-bottom: var(--section);
 }
@@ -225,11 +247,7 @@ p {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-/* ==========================================================
-   Work grid
-   Equal thumbnails, title and meta underneath. Nothing is
-   featured, so the eye can move across and pick.
-   ========================================================== */
+/* Work grid */
 .work ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -276,7 +294,6 @@ p {
   white-space: nowrap;
 }
 
-/* hover and keyboard focus: the thumbnail gets a frame, the title goes blue */
 .work a:hover > img,
 .work a:hover > video,
 .work a:focus-visible > img,
@@ -293,9 +310,7 @@ p {
   outline: none;
 }
 
-/* ==========================================================
-   About and contact
-   ========================================================== */
+/* About and contact */
 .about {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -327,9 +342,7 @@ p {
   text-decoration-thickness: .06em;
 }
 
-/* ==========================================================
-   Project page
-   ========================================================== */
+/* Project page */
 .proj {
   max-width: 18ch;
   margin: clamp(2rem, 5vw, 4rem) 0 1.25rem;
@@ -354,7 +367,6 @@ p {
   font-weight: 400;
 }
 
-/* the video is the point: full width of the content, no bleed tricks */
 .media {
   display: block;
   width: 100%;
@@ -417,9 +429,7 @@ p {
   color: var(--accent);
 }
 
-/* ==========================================================
-   Footer
-   ========================================================== */
+/* Footer */
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -431,9 +441,7 @@ footer {
   font-size: .9rem;
 }
 
-/* ==========================================================
-   Responsive
-   ========================================================== */
+/* Responsive */
 @media (max-width: 60rem) {
   .work ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -449,7 +457,6 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  /* title above meta on phones */
   .work a {
     grid-template-columns: 1fr;
     gap: .35rem;
@@ -461,9 +468,7 @@ footer {
   }
 }
 
-/* ==========================================================
-   Reduced motion
-   ========================================================== */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -471,6 +476,12 @@ footer {
 
   .line > span {
     animation: none;
+  }
+
+  body::before {
+    animation: none;
+    transform: none;
+    will-change: auto;
   }
 
   *,
