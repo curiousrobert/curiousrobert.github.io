@@ -1,0 +1,35 @@
+---
+import '@fontsource-variable/archivo';
+import '../styles/global.css';
+import { site } from '../data/content';
+const { title, description = site.intro } = Astro.props;
+const full = title ? `${title} | ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip catre content</a>
+    <header class="bar">
+      <a href="/">{site.name}</a>
+      <nav>
+        <a href="/#work">Proiecte</a>
+        <a href="/#about">Despre</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} {site.name}, {site.city}</span>
+      <span class="links">{site.links.map((l) => <a href={l.href}>{l.label}</a>)}</span>
+    </footer>
+  </body>
+</html>

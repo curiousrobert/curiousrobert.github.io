@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/content';
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { p, next } = Astro.props;
+---
+<Base title={p.title} description={p.summary}>
+  <h1 class="proj">{p.title}</h1>
+  <dl class="meta">
+    <div><dt>Client</dt><dd>{p.client}</dd></div>
+    <div><dt>Role</dt><dd>{p.role}</dd></div>
+    <div><dt>Type</dt><dd>{p.type}</dd></div>
+    <div><dt>Year</dt><dd>{p.year}</dd></div>
+  </dl>
+
+  {p.vimeo ? (
+    <iframe class="media" src={`https://player.vimeo.com/video/${p.vimeo}?dnt=1`} title={p.title} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+  ) : p.mp4 ? (
+    <video class="media" src={p.mp4} poster={p.poster} controls preload="none" playsinline></video>
+  ) : (
+    <p class="media empty">Add a Vimeo ID or MP4 for this project in src/data/content.ts</p>
+  )}
+
+  <p class="desc">{p.summary}</p>
+  {p.images && <div class="shots">{p.images.map((s) => <img src={s} alt="" loading="lazy" />)}</div>}
+
+  <a class="next" href={`/work/${next.slug}/`}>
+    <span>Next project</span>
+    <h2>{next.title}</h2>
+  </a>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, projects } from '../data/content';
+---
+<Base>
+  <h2 class="hero">
+    {site.headline.map((l, i) => <span class="line"><span style={`--i:${i}`}>{l}</span></span>)}
+  </h2>
+  <p class="lede">{site.intro}</p>
+
+  <section class="sec work" id="work">
+    <h2>Work</h2>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <a href={`/work/${p.slug}/`}>
+            <h3>{p.title}</h3>
+            <p>{p.type}<br />{p.year}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" id="about">
+    <h2>Despre</h2>
+    <div class="about">
+      <p>{site.about}</p>
+      <ul>{site.services.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2>Contact</h2>
+    <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+  </section>
+</Base>

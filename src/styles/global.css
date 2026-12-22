@@ -1,0 +1,481 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap");
+
+/* ==========================================================
+   Tokens
+   Neutral and quiet so the thumbnails and reels carry the colour.
+   ========================================================== */
+:root {
+  color-scheme: light;
+
+  --paper: #eceef0;
+  --ink: #15181c;
+  --mute: #5a6068;          /* 5.5:1 on paper */
+  --line: #cfd3d8;
+  --accent: #2038f0;        /* links, hover, focus: 6:1 on paper */
+  --thumb: #d8dce1;         /* placeholder behind loading media */
+
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --pad: clamp(1rem, 3vw, 2.5rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --section: clamp(4rem, 9vw, 8rem);
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1rem, .96rem + .25vw, 1.125rem) / 1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+  text-decoration-thickness: .08em;
+  transition: color .15s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  z-index: 10;
+  top: .5rem;
+  left: var(--pad);
+  padding: .4rem .7rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-inline: calc(var(--pad) * -1);
+  padding: 1rem var(--pad);
+  background: var(--paper);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.bar a {
+  text-decoration: none;
+}
+
+.bar > a {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.bar nav,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+}
+
+.bar nav a,
+.links a {
+  padding-block: .25em;
+  border-bottom: 2px solid transparent;
+}
+
+.bar nav a:hover,
+.links a:hover {
+  border-bottom-color: currentColor;
+}
+
+.bar nav a[aria-current] {
+  border-bottom-color: var(--ink);
+}
+
+/* ==========================================================
+   Hero: a short statement, then straight to the work
+   ========================================================== */
+.hero {
+  max-width: 18ch;
+  margin: clamp(2.5rem, 6vw, 5rem) 0 1rem;
+  font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+/* the page's single motion moment: each line slides up out of a mask */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-block: .02em .12em;
+  margin-block: -.02em -.12em;
+}
+
+.line > span {
+  display: block;
+  animation: rise .9s var(--ease) calc(var(--i, 0) * .1s) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.lede,
+.desc {
+  max-width: 36em;
+  color: var(--mute);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.lede {
+  margin: 0 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* ==========================================================
+   Sections
+   ========================================================== */
+.sec {
+  margin-bottom: var(--section);
+}
+
+.sec > h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* ==========================================================
+   Work grid
+   Equal thumbnails, title and meta underneath. Nothing is
+   featured, so the eye can move across and pick.
+   ========================================================== */
+.work ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap);
+}
+
+.work li {
+  min-width: 0;
+}
+
+.work a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .6rem 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.work a > img,
+.work a > video {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--thumb);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition: outline-color .15s;
+}
+
+.work h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.work p {
+  color: var(--mute);
+  font-size: .9rem;
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* hover and keyboard focus: the thumbnail gets a frame, the title goes blue */
+.work a:hover > img,
+.work a:hover > video,
+.work a:focus-visible > img,
+.work a:focus-visible > video {
+  outline-color: var(--accent);
+}
+
+.work a:hover h3,
+.work a:focus-visible h3 {
+  color: var(--accent);
+}
+
+.work a:focus-visible {
+  outline: none;
+}
+
+/* ==========================================================
+   About and contact
+   ========================================================== */
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+}
+
+.about p {
+  max-width: 30em;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.about li {
+  padding-block: .3rem;
+  font-weight: 500;
+}
+
+.mail {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(1.75rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: .06em;
+}
+
+/* ==========================================================
+   Project page
+   ========================================================== */
+.proj {
+  max-width: 18ch;
+  margin: clamp(2rem, 5vw, 4rem) 0 1.25rem;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.meta dt {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+/* the video is the point: full width of the content, no bleed tricks */
+.media {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+  object-fit: cover;
+}
+
+.media.empty {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 2px dashed var(--line);
+  background: none;
+  color: var(--mute);
+  text-align: center;
+}
+
+.desc {
+  margin: 1.75rem 0 var(--section);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--section);
+}
+
+.shots img {
+  width: 100%;
+  background: var(--thumb);
+}
+
+.next {
+  display: block;
+  padding: 1rem 0 2rem;
+  border-top: 2px solid var(--ink);
+  text-decoration: none;
+}
+
+.next span {
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--mute);
+  font-size: .95rem;
+  font-weight: 500;
+}
+
+.next h2 {
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  letter-spacing: -.04em;
+  transition: color .15s;
+}
+
+.next:hover h2,
+.next:focus-visible h2 {
+  color: var(--accent);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--pad) 0;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: .9rem;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 60rem) {
+  .work ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .bar {
+    align-items: flex-start;
+  }
+
+  .work ul {
+    grid-template-columns: 1fr;
+  }
+
+  /* title above meta on phones */
+  .work a {
+    grid-template-columns: 1fr;
+    gap: .35rem;
+  }
+
+  .work p {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .line > span {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
